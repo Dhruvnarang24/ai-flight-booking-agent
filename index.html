@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flight Booking Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ── HEADER ─────────────────────────────────────────────────────── -->
+    <header>
+        <div class="logo-section">
+            <img src="resources/logo.svg" alt="AI Flight Booking Agent">
+            <h2>AI Flight Booking Agent</h2>
+        </div>
+    </header>
+
+    <!-- ── MAIN ───────────────────────────────────────────────────────── -->
+    <main>
+        <div class="chat-container">
+
+            <div class="chat-header">
+                <h3>✈️ Travel Assistant</h3>
+                <p>Book your flight through natural conversation</p>
+            </div>
+
+            <div id="chat-box">
+                <div class="bot-message">
+                    Hello! 👋 Welcome to <b>AI Flight Booking Agent</b>.<br>
+                    Where would you like to travel today?<br>
+                    <small>You can type in English, Hindi, or Hinglish 🇮🇳</small>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <button id="voice-btn" title="Click to speak">🎤</button>
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Type your message or click 🎤 to speak..."
+                    autocomplete="off"
+                >
+                <button id="send-btn">Send ➤</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ── PASSENGER DETAILS MODAL ───────────────────────────────────── -->
+    <div id="pax-modal" class="hidden">
+        <div class="pax-modal-card">
+
+            <!-- Flight summary strip -->
+            <div class="pax-flight-strip" id="pax-flight-strip">
+                <!-- Filled by JS -->
+            </div>
+
+            <div class="pax-modal-header">
+                <h3>👤 Passenger Details</h3>
+                <button id="pax-close-modal">✕</button>
+            </div>
+
+            <!-- Passenger tabs -->
+            <div class="pax-tabs" id="pax-tabs"></div>
+
+            <!-- Passenger forms container -->
+            <div class="pax-forms" id="pax-forms"></div>
+
+            <!-- Baggage section -->
+            <div class="baggage-section" id="baggage-section"></div>
+
+            <!-- Submit -->
+            <button class="pax-submit-btn" id="pax-submit-btn">
+                Continue to Review ➤
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ── PAYMENT MODAL ──────────────────────────────────────────────── -->
+    <div id="payment-modal" class="hidden">
+        <div class="modal-card">
+
+            <button id="close-modal">✕</button>
+            <h3>💳 Secure Payment</h3>
+            <p class="modal-sub">AI Flight Booking Agent — Demo Checkout</p>
+
+            <form id="payment-form">
+
+                <label>Cardholder Name
+                    <input type="text" placeholder="Rahul Sharma" required>
+                </label>
+
+                <label>Card Number
+                    <input type="text" placeholder="4111 1111 1111 1111"
+                           maxlength="19"
+                           pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}"
+                           required>
+                </label>
+
+                <div class="card-row">
+                    <label>Expiry
+                        <input type="text" placeholder="MM/YY" maxlength="5" required>
+                    </label>
+                    <label>CVV
+                        <input type="tel" placeholder="123" maxlength="4" required>
+                    </label>
+                </div>
+
+                <button type="submit" class="pay-btn">Confirm &amp; Pay 💙</button>
+
+            </form>
+
+            <button id="dummy-pay-btn">⚡ Dummy Pay (Skip card details)</button>
+
+        </div>
+    </div>
+
+    <!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+    <footer>
+        AI Flight Booking Agent — Demo Project
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
